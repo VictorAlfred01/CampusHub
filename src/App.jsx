@@ -1,29 +1,69 @@
+
+import { useState } from 'react';
 import './App.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
-    </div>
-  );
-}
+  const [activePage, setActivePage] = useState("Dashboard");
 
-export default App;
+    const menuItems = [
+        "Dashboard",
+            "My Courses",
+                "Assignments",
+                    "Announcements",
+                        "Profile"
+                          ];
+
+                            return (
+                                <div className="dashboard">
+
+                                      <aside className="sidebar">
+                                              <h2>CampusHub</h2>
+                                                      <nav>
+                                                                {menuItems.map((item) => (
+                                                                            <button
+                                                                                          key={item}
+                                                                                                        className={activePage === item ? "active" : ""}
+                                                                                                                      onClick={() => setActivePage(item)}
+                                                                                                                                  >
+                                                                                                                                                {item}
+                                                                                                                                                            </button>
+                                                                                                                                                                      ))}
+                                                                                                                                                                              </nav>
+                                                                                                                                                                                    </aside>
+
+                                                                                                                                                                                          <main className="main-content">
+                                                                                                                                                                                                  <h1>{activePage}</h1>
+
+                                                                                                                                                                                                          <p>
+                                                                                                                                                                                                                    {activePage === "Dashboard"
+                                                                                                                                                                                                                                ? "Your campus, all in one place."
+                                                                                                                                                                                                                                            : `Welcome to ${activePage}.`}
+                                                                                                                                                                                                                                                    </p>
+
+                                                                                                                                                                                                                                                            <section className="overview">
+                                                                                                                                                                                                                                                                      {activePage === "Dashboard" && (
+                                                                                                                                                                                                                                                                                  <>
+                                                                                                                                                                                                                                                                                                <div className="card">
+                                                                                                                                                                                                                                                                                                                <h3>My Courses</h3>
+                                                                                                                                                                                                                                                                                                                                <p>0 Courses</p>
+                                                                                                                                                                                                                                                                                                                                              </div>
+
+                                                                                                                                                                                                                                                                                                                                                            <div className="card">
+                                                                                                                                                                                                                                                                                                                                                                            <h3>Assignments</h3>
+                                                                                                                                                                                                                                                                                                                                                                                            <p>0 Pending</p>
+                                                                                                                                                                                                                                                                                                                                                                                                          </div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                        <div className="card">
+                                                                                                                                                                                                                                                                                                                                                                                                                                        <h3>Announcements</h3>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p>Stay updated</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            )}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </section>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </main>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                );
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                export default App;

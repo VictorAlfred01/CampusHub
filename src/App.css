@@ -1,31 +1,126 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.dashboard {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  min-height: 100vh;
+}
+
+.sidebar nav button {
+  display: block;
+  width: 100%;
+  padding: 14px 10px;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.sidebar nav button:hover {
+  background: #334155;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.sidebar nav button.active {
+  background: #0c4a6e;
+  color: #38bdf8;
+  font-weight: bold;
+}
+.main-content {
+  flex: 1;
+  padding: 40px;
 }
 
-.heart {
-  color: #ff0000;
+.main-content h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #38bdf8;
 }
 
-.small {
-  font-size: 0.75rem;
+.main-content > p {
+  color: #94a3b8;
+  margin-bottom: 35px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.card h3 {
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #38bdf8;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 180px;
+    padding: 20px 12px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 15px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sidebar nav button {
+    width: auto;
+    padding: 10px;
+  }
+
+  .main-content {
+    padding: 20px 15px;
+  }
+}
+.sidebar nav .active {
+  background: #0c4a6e;
+  color: #38bdf8;
+  font-weight: bold;
 }
