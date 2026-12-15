@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
 
 const menuItems = [
@@ -308,6 +309,7 @@ function App() {
 
   return (
     <div className="dashboard">
+      <Analytics />
       <aside className="sidebar">
         <h2>CampusHub</h2>
         <nav>
